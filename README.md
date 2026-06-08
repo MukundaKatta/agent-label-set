@@ -34,7 +34,8 @@ pip install agent-label-set
 - Fluent chaining: `add`, `add_all`, `discard`, `discard_all`, `discard_prefix`, `clear`
 - `has_any(labels)` and `has_all(labels)` for multi-label checks
 - `with_prefix(prefix)` for namespace-style label queries
-- Zero dependencies
+- Fully type-hinted and ships a PEP 561 `py.typed` marker
+- Zero runtime dependencies
 
 ## API
 
@@ -67,6 +68,25 @@ s.to_list()                   -> list[str]
 s.to_set()                    -> set[str]
 s.copy()                      -> AgentLabelSet
 ```
+
+`AgentLabelSet` also supports the usual protocols: `len(s)`, `label in s`,
+iteration (in sorted order), `==`, and `repr()`.
+
+## Development
+
+The test suite can be run two ways:
+
+```bash
+# Standard library only — no third-party dependencies required:
+python3 -m unittest discover -s tests
+
+# Or with pytest (installed via the optional dev extra):
+pip install -e ".[dev]"
+pytest tests/ -q
+```
+
+Both suites import and exercise the real code; the `unittest` suite works on a
+fresh checkout without installing anything.
 
 ## License
 

@@ -8,6 +8,7 @@ on:
 
 jobs:
   test:
+    name: pytest + lint
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -23,3 +24,14 @@ jobs:
         run: ruff check src tests
       - name: Test
         run: pytest tests/ -q
+
+  unittest:
+    name: stdlib unittest (no third-party deps)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unittest suite
+        run: python -m unittest discover -s tests -v

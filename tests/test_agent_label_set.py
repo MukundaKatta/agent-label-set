@@ -1,6 +1,16 @@
-"""Tests for agent_label_set."""
+"""Tests for agent_label_set (pytest style)."""
 
 from __future__ import annotations
+
+import os
+import sys
+
+try:
+    import agent_label_set  # noqa: F401
+except ModuleNotFoundError:  # pragma: no cover - only on uninstalled checkouts
+    _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "src")
+    if _SRC not in sys.path:
+        sys.path.insert(0, _SRC)
 
 from agent_label_set import AgentLabelSet
 
