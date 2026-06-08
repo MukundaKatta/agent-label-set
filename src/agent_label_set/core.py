@@ -22,6 +22,8 @@ Example::
 
 from __future__ import annotations
 
+from typing import Iterator
+
 
 class AgentLabelSet:
     """Mutable set of string labels.
@@ -177,7 +179,8 @@ class AgentLabelSet:
     def __len__(self) -> int:
         return len(self._labels)
 
-    def __iter__(self):  # type: ignore[override]
+    def __iter__(self) -> Iterator[str]:
+        """Iterate over labels in sorted order (deterministic)."""
         return iter(sorted(self._labels))
 
     def __eq__(self, other: object) -> bool:
